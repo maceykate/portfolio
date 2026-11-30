@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Macey Woodburn Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a producer's planning binder, calm and direct.
+   IDEA: the pitch packet that comes before the shoot: each project gets a slate, then Context, Description, Strategy, What it shows.
+   PICTURE: original GatorWalk photos in a swipeable vertical story; typed "call sheet" cards stand in for the written projects.
+   COLOUR and TYPE: the Producing page's cyc grey, ink and tungsten, camera tape labels; Big Shoulders, Plex Sans, Plex Mono.
+   LAYOUT: hero and bio, one case per project, method strip, resume, closing essay. */
+:root{
+  --cyc:#E6E4DE; --cyc-2:#D9D6CE; --ink:#151513; --ink-2:#57544D; --line:#C4C0B6;
+  --tungsten:#A85A17; --tape:#E8E3D4; --tape-ink:#171614; --card:#F3F1EC;
+  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut-l:max(16px, env(safe-area-inset-left, 0px));
+  --gut-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --cyc:#151513; --cyc-2:#1E1D1A; --ink:#ECEAE3; --ink-2:#A39F95; --line:#34322E; --tungsten:#E08A3C; --card:#1C1B18; color-scheme:dark } }
+:root[data-theme="dark"]{ --cyc:#151513; --cyc-2:#1E1D1A; --ink:#ECEAE3; --ink-2:#A39F95; --line:#34322E; --tungsten:#E08A3C; --card:#1C1B18; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cyc);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cyc)}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb, var(--cyc) 86%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+.brand{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:20px}
+.top nav a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+
+.hero .wrap{padding-block:72px 40px}
+.kick{color:var(--tungsten);display:block;margin-bottom:14px}
+.hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.84;font-size:clamp(64px,12vw,176px);margin:0;text-wrap:balance}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;margin-top:40px;align-items:start}
+.intro .lede{font-size:19px;line-height:1.5;margin:0 0 18px;max-width:52ch}
+.intro p{margin:0 0 14px;max-width:62ch}
+.thread{max-width:360px;margin:6px 0 26px;padding:18px 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:22px;transform:rotate(-1.2deg);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.thread .who-to{text-align:center;color:var(--ink-2);margin:0 0 14px;font-size:11px}
+.msg{display:block;width:fit-content;max-width:80%;padding:8px 13px;border-radius:18px;font-size:15px;line-height:1.35;margin:0 0 6px}
+.msg.out{margin-left:auto;background:#0A84FF;color:#fff;border-bottom-right-radius:5px}
+.msg.in{background:#E5E5EA;color:#111;border-bottom-left-radius:5px}
+.msg.in + .msg.in{margin-top:2px}
+.thread .gap{height:10px}
+.thread .read{text-align:right;color:var(--ink-2);font-size:10px;margin:0 2px 4px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .msg.in{background:#3A3A3C;color:#F2F2F7} }
+:root[data-theme="dark"] .msg.in{background:#3A3A3C;color:#F2F2F7}
+.facts{border-top:1px solid var(--ink);margin:0}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--tungsten)}
+.facts dd{margin:0}
+.index{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.index a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);padding:10px 12px}
+.index a:hover{border-color:var(--ink)}
+
+.case{border-top:1px solid var(--line)}
+.case .wrap{padding-block:64px 80px}
+.case-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:32px}
+.step{display:block;color:var(--tungsten);margin-bottom:8px}
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px 5px;transform:rotate(-1.2deg);margin-bottom:14px;
+  clip-path:polygon(0 4%,3% 0,97% 6%,100% 0,99% 96%,96% 100%,4% 94%,0 100%)}
+.case h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(52px,8vw,112px);line-height:.86;margin:0;text-wrap:balance}
+.case .who{color:var(--ink-2);max-width:40ch;text-align:right;margin:0}
+.body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:start}
+.case.flip .media{order:2}
+
+.media{display:grid;gap:10px}
+.media img{display:block;width:100%;height:100%;object-fit:cover;background:var(--cyc-2)}
+figure{margin:0;position:relative}
+figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72);color:#F3F1EA;padding:4px 8px}
+.m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m-grid .big{grid-column:span 2}
+.m-grid .big img{aspect-ratio:4/3}
+.m-grid img{aspect-ratio:4/3}
+
+.story-wrap{display:grid;gap:10px}
+.story{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+.slide{flex:0 0 min(272px,78vw);aspect-ratio:9/16;scroll-snap-align:start;position:relative;margin:0;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.slide img{display:block;width:100%;height:100%;object-fit:cover}
+.slide .over{position:absolute;inset:0 0 auto;padding:20px 16px 48px;background:linear-gradient(rgba(15,15,14,.62),rgba(15,15,14,0));color:#F3F1EA}
+.slide .over b{display:block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:34px;line-height:.9}
+.slide .over span{display:block;margin-top:8px}
+.slide.txt{display:flex;flex-direction:column;padding:20px 16px 14px}
+.slide.txt h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:30px;line-height:.92;margin:0 0 10px}
+.slide.txt p{margin:0;font-size:13px;line-height:1.5;flex:1;overflow:auto}
+.slide.txt.long p{font-size:12px;line-height:1.36}
+.slide.txt .lab{color:var(--tungsten);margin-top:10px}
+.hint{color:var(--ink-2)}
+.story-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.story-nav{display:flex;align-items:center;gap:8px}
+.story-nav button{width:44px;height:44px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.story-nav button:hover:not(:disabled){background:var(--ink);color:var(--cyc)}
+.story-nav button:disabled{opacity:.3;cursor:default}
+.story-nav .count{min-width:56px;text-align:center;color:var(--ink-2)}
+.sheet{background:var(--card);border:1px solid var(--line);padding:22px 22px 18px;position:relative}
+.sheet .tape{position:absolute;top:-12px;left:18px;margin:0}
+.sheet h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:.92;margin:14px 0 6px}
+.sheet .deck{color:var(--ink-2);margin:0 0 16px;font-size:15px}
+.rows{border-top:1px solid var(--ink)}
+.rows div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--tungsten);white-space:nowrap}
+.sheet .note{font-size:13px;color:var(--ink-2);margin:14px 0 0}
+.btn{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--ink);padding:12px 16px;margin-top:14px}
+.btn:hover{background:var(--ink);color:var(--cyc)}
+
+.steps{margin:0;border-top:1px solid var(--ink)}
+.steps > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps dt{color:var(--tungsten)}
+.steps dd{margin:0}
+.steps dd p{margin:0 0 8px}
+.steps dd p:last-child{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--ink-2)}
+
+.band{border-top:1px solid var(--line)}
+.band .wrap{padding-block:64px 72px}
+.band h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(44px,7vw,96px);line-height:.88;margin:0 0 28px;text-wrap:balance}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.method div{padding:16px 18px 18px 0;border-right:1px solid var(--line)}
+.method div:last-child{border-right:0}
+.method div + div{padding-left:18px}
+.method b{display:block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:32px;line-height:1;margin-bottom:8px}
+.method p{margin:0;color:var(--ink-2);font-size:15px}
+.method .unit{display:block;color:var(--tungsten);margin-bottom:6px}
+.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.versions a{display:block;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.versions a:hover{border-color:var(--ink)}
+.versions img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.tabs a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);padding:20px 20px 18px}
+.tabs a:hover{border-color:var(--ink)}
+.tabs .for{display:block;color:var(--tungsten);margin-bottom:8px}
+.tabs b{display:block;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:34px;line-height:.95;margin-bottom:10px}
+.tabs p{margin:0;color:var(--ink-2);font-size:15px}
+.tabs .go{display:block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.behind-intro{max-width:62ch;margin:0 0 22px}
+.tabs a.wide{grid-column:1 / -1}
+@media (max-width:860px){.tabs{grid-template-columns:minmax(0,1fr)}}
+.versions span{display:block;padding:8px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+.res{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.job:first-child{border-top:1px solid var(--ink)}
+.job b{font-weight:600}
+.job .when{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;text-align:right}
+.job span{color:var(--ink-2);font-size:15px;grid-column:1 / -1}
+.side h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--tungsten);margin:0 0 10px}
+.side p{margin:0 0 22px;font-size:15px}
+.resume-doc{display:block;max-width:860px;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.resume-doc img{display:block;width:100%;height:auto}
+.resume-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+.essay{max-width:68ch}
+.essay p{margin:0 0 16px;font-size:17px}
+.essay p:first-child{font-size:20px;line-height:1.45}
+.sign{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+
+.foot{border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:28px 44px;color:var(--ink-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  .intro,.body,.res{grid-template-columns:minmax(0,1fr);gap:28px}
+  .case.flip .media{order:0}
+  .case .who{text-align:left}
+  .steps > div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .method{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method div{border-right:0;border-bottom:1px solid var(--line);padding:16px 12px 16px 0!important}
+}
+@media (max-width:640px){ .brand{font-size:16px} .top .wrap{flex-wrap:wrap;row-gap:6px} .top nav{gap:6px 14px;flex-wrap:wrap} .method{grid-template-columns:minmax(0,1fr)} .facts div,.rows div{grid-template-columns:minmax(0,1fr);gap:2px} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">MACEY WOODBURN</a>
+    <nav aria-label="Site">
+      <a href="#top" aria-current="page">Strategy</a>
+      <a href="index.html">Footage</a>
+      <a href="camera-department.html">Camera dept</a>
+      <a href="creative-producing.html">Producing</a>
+      <a href="filmovation.html">Studio</a>
+    </nav>
+  </div>
+</header>
+<script src="enc3252.js"></script>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <span class="kick mono">Strategic communication &middot; ENC 3252 &middot; Fall 2026</span>
+      <h1 id="hero-h">Where&rsquo;d you learn all that?</h1>
+      <div class="intro" id="bio">
+        <div>
+          <p class="lede">I&rsquo;m Macey Woodburn, a producer, camera operator and editor studying Media Production, Management and Technology at the University of Florida, with a minor in Innovation (AI). I graduate in May 2027.</p>
+          <p>I took ENC 3252 because of one text. I asked the CEO of a creative agency and production studio I admire how they had grown their business.</p>
+          <div class="thread" role="img" aria-label="Text thread. Macey asks: How have you scaled your business so far? The CEO replies: That's kinda a big question. Then: Strategy.">
+            <span class="msg out">How have you scaled your business so far?</span>
+            <div class="gap"></div>
+            <span class="msg in">That&rsquo;s kinda a big question</span>
+            <span class="msg in">Strategy</span>
+          </div>
+          <p>I was determined to learn more, especially being passionate about full-life-cycle production. Strategy seemed almost like a blind spot of mine. To me, preproduction consisted of building camera rigs and preparing gear for set. I wanted to dive into the creative and conceptualization of campaigns before they reach any type of production. This was a huge challenge: to immerse myself in different companies&rsquo; challenges and try to ideate campaigns to mend holes they didn&rsquo;t think to fill yet. It&rsquo;s been a huge learning experience, and I&rsquo;ve really enjoyed working on our content proposal project, as well as being able to share a little bit more of my story while helping brands build their own.</p>
+          <p>Every project started with a pitch and a plan, and each one taught me something about writing for an audience instead of for myself.</p>
+        </div>
+        <dl class="facts">
+          <div><dt class="mono">Course</dt><dd>ENC 3252, Writing for Strategic Communication, University of Florida</dd></div>
+          <div><dt class="mono">Projects</dt><dd>Place-based branding, native advertising, content marketing</dd></div>
+          <div><dt class="mono">Formats</dt><dd>Pitch letters, a mobile GatorWalk, a sponsored feature, a client strategy and presentation</dd></div>
+          <div><dt class="mono">Contact</dt><dd>maceywoodburn@gmail.com<br><a href="https://www.linkedin.com/in/maceywoodburn" target="_blank" rel="noopener">linkedin.com/in/maceywoodburn</a></dd></div>
+        </dl>
+      </div>
+      <nav class="index" aria-label="On this page"><a href="#gatorwalk">01 Home Between Classes</a><a href="#native">02 One Pair, Five Plans</a><a href="#tuscan">03 The Fat Tuscan</a><a href="#method">What the class taught me</a><a href="#resume">Resume</a><a href="#closing">What I gained</a><a href="#behind">Behind the site</a></nav>
+    </div>
+  </section>
+
+  <article class="case" id="gatorwalk" aria-labelledby="gw-h">
+    <div class="wrap">
+      <div class="case-head">
+        <div><span class="step mono">01</span><span class="tape">Place-based branding &middot; GatorWalk</span><h2 id="gw-h">Home Between Classes</h2></div>
+        <p class="who mono">ENC 3252 Project 2 &middot; revised November 2026 &middot; all photos mine</p>
+      </div>
+      <div class="body">
+        <div class="story-wrap">
+          <div class="story-bar"><span class="hint mono">Swipe or use the arrows</span><div class="story-nav"><button type="button" class="prev" aria-label="Previous slide">&larr;</button><span class="count mono" aria-live="polite">1 / 10</span><button type="button" class="next" aria-label="Next slide">&rarr;</button></div></div>
+          <div class="story" tabindex="0" role="region" aria-label="Home Between Classes, a 10-slide GatorWalk">
+            <figure class="slide"><img src="img/gw-moped.jpg" alt="A moped parked outside, ready for the ride downtown" loading="lazy" decoding="async"><div class="over"><b>Home Between Classes</b><span class="mono">A GatorWalk from Sorority Row to downtown Gainesville</span></div></figure>
+            <figure class="slide"><img src="img/gw-house.jpg" alt="Exterior of the Delta Gamma house at UF with white columns and students gathered at a food cart out front" loading="lazy" decoding="async"><div class="over"><b>Delta Gamma</b><span class="mono">Stop 1</span></div></figure>
+            <div class="slide txt"><h3>Delta Gamma</h3><p>In the morning, waking up in a sorority house feels like waking up at summer camp as a little kid. Downstairs, there&rsquo;s fresh food. Everybody&rsquo;s sleepy. It&rsquo;s early, because breakfast ends at 9 a.m. It&rsquo;s buffet style: eggs, pancakes, yogurt, cereal, and the clock is ticking. Out the door. Don&rsquo;t forget the moped key. Classes are over by noon, and there&rsquo;s nothing on the calendar. You don&rsquo;t need to be anywhere until 8 p.m., and the library has never been your jam. Take the trip downtown! It&rsquo;s 10 minutes down the road by moped.</p><span class="lab mono">Stop 1 of 4</span></div>
+            <figure class="slide"><img src="img/gw-lynx.jpg" alt="Tall wooden shelves full of books inside The Lynx bookstore" loading="lazy" decoding="async"><div class="over"><b>The Lynx</b><span class="mono">Stop 2</span></div></figure>
+            <div class="slide txt long"><h3>The Lynx</h3><p>Visit The Lynx. The staff is friendly and accommodating and welcomes customers. The store emphasizes books that are prevalent in the LGBTQ+ community and works to protect them from being banned. This is a very important spot because House Bill 1557 was a bill that passed in Florida about four and a half years ago that critics say challenged LGBTQ+ students, threatening their privacy by outing them as gay to their parents and requiring teachers to let parents know. A book ban came into play, banning common books like The Giver and impacting schools in Florida. This is still impacting the Florida community, and the bookstore accepts suggestions to help fight for the cause and promotes diversity and accessibility in reading. There is a wood-fire pizza place nearby and coffee shops, but a personal favorite is about five minutes further down the road: Dragonfly.</p><span class="lab mono">Stop 2 of 4</span></div>
+            <figure class="slide"><img src="img/gw-dragonfly.jpg" alt="A bowl of ramen at Dragonfly" loading="lazy" decoding="async"><div class="over"><b>Dragonfly</b><span class="mono">Stop 3</span></div></figure>
+            <div class="slide txt"><h3>Dragonfly</h3><p>It&rsquo;s a bit upscale and great for happy hour food: higher-end dining on a budget. If the schedule is packed, making the trip to Dragonfly after a long day goes a long way, with its iconic sushi tacos and warm atmosphere. It has fantastic service and is an absolute Gainesville classic. Join some friends and enjoy a good meal. While the sushi is the most talked about, the ramen bowl is more than enough to take home afterward.</p><span class="lab mono">Stop 3 of 4</span></div>
+            <figure class="slide"><img src="img/gw-chuze.jpg" alt="A treadmill display at Chuze Fitness" loading="lazy" decoding="async"><div class="over"><b>Chuze Fitness</b><span class="mono">Stop 4</span></div></figure>
+            <div class="slide txt"><h3>Chuze Fitness</h3><p>After a big meal, heading over to Chuze Fitness is another Gainesville classic. Most students who work out off campus come here, since it&rsquo;s a short ride west of campus and accessible by moped. Membership is a bargain with just a year-long commitment, the perfect way to commit to goals for the school year. Because campus is so moped-heavy, if walking around doesn&rsquo;t fit the schedule, squeezing in some cardio on the treadmill is always a good idea. There are plenty open, and with only about 10 treadmills, the Student Rec can&rsquo;t always accommodate that. Chuze Fitness has your back.</p><span class="lab mono">Stop 4 of 4</span></div>
+            <div class="slide txt"><h3>Why downtown?</h3><p>Because downtown is mostly known for its nightlife culture, not a lot of freshmen feel welcome to spend the day there, and they end up waiting too long to get to know the Gainesville community. These small businesses need more students on weekdays, and there are so many amazing study spots and places to grab a meal, whether spending the afternoon there or just grabbing a quick bite. There is so much to take in downtown, and Gainesville has so much to give!</p><span class="lab mono">#GoGators</span></div>
+          </div>
+        </div>
+        <dl class="steps">
+          <div><dt class="mono">Context</dt><dd><p>Project 2 asked for a themed walk through at least four places, built for a phone and written as if UF had requested it for Preview, with original photos. My first version stayed inside the Delta Gamma house, room by room. For the revision I kept the house as home base and took the walk out into Gainesville: one free afternoon between classes, four places and the moped rides between them.</p></dd></div>
+          <div><dt class="mono">Description</dt><dd><p>A 10-slide vertical story, built in Canva with my own photos. It starts with breakfast at the Delta Gamma house, rides downtown to The Lynx, a bookstore that champions banned books, stops for happy hour at Dragonfly and ends with a workout at Chuze Fitness before an 8 p.m. commitment. A closing slide makes the case for spending daytime downtown.</p><div class="chips"><span>Writing</span><span>Photography</span><span>Vertical story</span><span>Canva</span></div></dd></div>
+          <div><dt class="mono">Strategy</dt><dd><p>New students mostly know downtown as a nightlife district, so they wait too long to explore it. The walk shows it in daylight, as somewhere to study, eat and reset, and builds each stop around a student&rsquo;s real schedule: when breakfast ends, when classes let out and how far each ride is.</p></dd></div>
+          <div><dt class="mono">What it shows</dt><dd><p>I can revise a piece around feedback without losing its point of view: the house is still home base, but the walk now moves through the city. It also shows I can carry one idea, a day built around a schedule, across writing, photography and a mobile layout.</p></dd></div>
+          <div><dt class="mono">Before / after</dt><dd><div class="versions"><a href="files/GatorWalk_Attempt1_Annotated.pdf" target="_blank" rel="noopener"><img src="img/gw-attempt1.jpg" alt="First page of the original GatorWalk with instructor annotations" loading="lazy" decoding="async"><span>Attempt 1 &middot; annotated</span></a><a href="files/GatorWalk_Attempt2_Revised.pdf" target="_blank" rel="noopener"><img src="img/gw-attempt2.jpg" alt="Cover of the revised GatorWalk vertical story" loading="lazy" decoding="async"><span>Attempt 2 &middot; revised</span></a></div></dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="case flip" id="native" aria-labelledby="na-h">
+    <div class="wrap">
+      <div class="case-head">
+        <div><span class="step mono">02</span><span class="tape">Native advertising &middot; sponsored feature</span><h2 id="na-h">One Pair, Five Plans</h2></div>
+        <p class="who mono">ENC 3252 Project 3 &middot; Levi&rsquo;s 501&reg; &rsquo;90s on Refinery29 (class concept) &middot; revised November 2026</p>
+      </div>
+      <div class="body">
+        <div class="media">
+          <figure><a href="files/NativeAd_Attempt2_Revised.pdf" target="_blank" rel="noopener"><img src="img/na-feed.jpg" alt="Mock-up of Refinery29's fashion page with the Levi's story as one card in the grid, labeled Paid Content" loading="lazy" decoding="async" style="aspect-ratio:auto;border:1px solid var(--line)"></a><figcaption class="mono">Revised mock-up &middot; Refinery29 fashion feed</figcaption></figure>
+          <div class="sheet" aria-label="Outline of the sponsored feature">
+            <span class="tape">Paid content &middot; presented by Levi&rsquo;s</span>
+            <h3>One pair, five plans</h3>
+            <p class="deck">How we&rsquo;re wearing the same jeans from 9 a.m. to 9 p.m.</p>
+            <div class="rows">
+              <div><b>9 a.m.</b><span>The coffee-run uniform: fitted tee, clean sneakers, a zip-up for the tote.</span></div>
+              <div><b>11:30 a.m.</b><span>The one-swap meeting look: an oversized blazer and loafers.</span></div>
+              <div><b>2 p.m.</b><span>The color moment: lose the blazer and add a bright layer.</span></div>
+              <div><b>5 p.m.</b><span>The airport outfit that doesn&rsquo;t look like one.</span></div>
+              <div><b>8 p.m.</b><span>The dinner switch: change what&rsquo;s closest to your face and feet.</span></div>
+            </div>
+            <p class="note">Concept written for class. Not published by or affiliated with Levi&rsquo;s or Refinery29.</p>
+          </div>
+        </div>
+        <dl class="steps">
+          <div><dt class="mono">Context</dt><dd><p>Project 3 called for a 1,000-word piece of sponsored content with a synopsis. My first idea was a Pinterest campaign for an unnamed clothing brand. Feedback pushed me to commit to one brand I knew well, and the readings on publishers versus platforms changed my plan: a native ad belongs inside a publisher&rsquo;s editorial stream, while social channels only distribute it.</p></dd></div>
+          <div><dt class="mono">Description</dt><dd><p>A sponsored fashion feature for Refinery29, presented by Levi&rsquo;s, that styles one pair of 501&reg; &rsquo;90s jeans for five parts of a busy day. The synopsis defines the product, sponsor and publisher. It names the target as women 22 to 34 whose days move between class, work, travel and plans, backed by an Ipsos survey on cost per wear and a Vestiaire Collective report on feeling like you have nothing to wear. It includes mock-ups of the teaser card and article page and sets the metrics: click-through, time on page, scroll depth, then product-page clicks.</p><div class="chips"><span>Copywriting</span><span>Audience</span><span>Mock-up</span><span>KPIs</span></div></dd></div>
+          <div><dt class="mono">Strategy</dt><dd><p>Lead with the reader&rsquo;s problem, not the product: a busy day that doesn&rsquo;t fit into one outfit. The article answers it the way Refinery29 writers would, in a casual &ldquo;we&rdquo; voice with numbered SHOP THIS slides. The jeans are in every outfit, but most of the writing is about styling. A &ldquo;Paid content&rdquo; label, a &ldquo;Presented by Levi&rsquo;s&rdquo; tag and a partnership note make the sponsor clear before anyone starts reading.</p></dd></div>
+          <div><dt class="mono">What it shows</dt><dd><p>I can write in a publication&rsquo;s voice and still serve a client&rsquo;s goal, and I treat disclosure as part of the design. It also shows I&rsquo;m willing to pivot: I changed the publishing site and narrowed the audience once I understood how native advertising actually works.</p></dd></div>
+          <div><dt class="mono">Looking back</dt><dd><p>One comment I received said my piece looked more like a generic web page than Refinery29&rsquo;s website, and that it needed more work in Canva or Photoshop. As creatives, we should make our work as visually enticing as it is strategic, and after this assignment I spent more time in Canva so my work looked as good as it read. Another comment questioned one of my claims and called my tone &ldquo;a bit salesy.&rdquo; That feedback reminded me to support what I say and to write authentically, in a voice that fits both the audience and the project.</p></dd></div>
+          <div><dt class="mono">Revised</dt><dd><div class="versions"><a href="files/NativeAd_Attempt2_Revised.pdf" target="_blank" rel="noopener"><img src="img/na-attempt2.jpg" alt="Revised mock-up of the sponsored Refinery29 article page, presented by Levi's" loading="lazy" decoding="async"><span>Attempt 2 &middot; revised</span></a></div></dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="tuscan" aria-labelledby="ft-h">
+    <div class="wrap">
+      <div class="case-head">
+        <div><span class="step mono">03</span><span class="tape">Content marketing &middot; client strategy</span><h2 id="ft-h">The Fat Tuscan</h2></div>
+        <p class="who mono">ENC 3252 Project 4 &middot; Gainesville cooking school &middot; October to November 2026</p>
+      </div>
+      <div class="body">
+        <div class="media">
+          <div class="sheet" aria-label="Campaign plan for The Fat Tuscan">
+            <span class="tape">Campaign plan &middot; 2027</span>
+            <h3>Classes sell out. Bring the class to them.</h3>
+            <p class="deck">Guest stories and kitchen lessons that reach the people who plan for big groups.</p>
+            <div class="rows">
+              <div><b>Audience</b><span>Sorority event chairs planning Moms Weekend, local managers planning team outings, and fans who miss sold-out classes.</span></div>
+              <div><b>Offering</b><span>&ldquo;The Fat Tuscan Comes to You&rdquo;: Chef Michelle teaches on site at a chapter house, for up to 200 guests.</span></div>
+              <div><b>Story</b><span>A first-time couple&rsquo;s date night at The Fat Tuscan, retold from their published account.</span></div>
+              <div><b>Knowledge</b><span>A take-home recipe card for chapter events and new email subscribers.</span></div>
+              <div><b>Channels</b><span>One story and one lesson a month on Culinary Chronicles, each with an Instagram carousel and an email.</span></div>
+              <div><b>Measure</b><span>Chapter QR codes and tracked links: 5 quote requests and 2 bookings in 3 months, 6 chapter events in a year.</span></div>
+            </div>
+          </div>
+        </div>
+        <dl class="steps">
+          <div><dt class="mono">Context</dt><dd><p>Project 4 asked us to choose a real local client and build a full content marketing strategy: a pitch, a signature story, a knowledge branding piece, a short presentation and a written proposal. I chose The Fat Tuscan, a cooking school that has run out of a 1908 house in downtown Gainesville since 2008. My first plan aimed at beginners who had never taken a class. Feedback pushed me to look harder at the business: the public classes already sell out, so more demand for the same seats would not help.</p></dd></div>
+          <div><dt class="mono">Description</dt><dd><p>A year-long campaign, January to December 2027, for Chef Michelle Gioviti. Each month, the Culinary Chronicles blog publishes one guest story and one kitchen lesson, shared through Instagram carousels and email. Alongside the content, a new offering called The Fat Tuscan Comes to You brings Michelle&rsquo;s teaching to sorority chapter houses during Moms Weekend, with mother and daughter pairs cooking together and taking home a recipe card.</p><div class="chips"><span>Client research</span><span>Signature story</span><span>Knowledge branding</span><span>Content calendar</span><span>KPIs and ROI</span></div></dd></div>
+          <div><dt class="mono">Strategy</dt><dd><p>When the venue is full, the answer is to reach the people who plan for big groups and to give fans who miss a class a way to stay connected. Every piece points readers to a quote request, an on-site class or the email list, and each chapter gets its own QR code so every inquiry can be traced. One chapter event at the proposed rate brings in about $8,350 to $9,750 in revenue, so one or two bookings would cover the cost of the content.</p></dd></div>
+          <div><dt class="mono">What it shows</dt><dd><p>I can change course when the evidence calls for it. I took feedback, looked at the client&rsquo;s real problem and rebuilt the plan around it, using what I know firsthand about how sorority chapters plan Moms Weekend.</p></dd></div>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <section class="band" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <h2 id="method-h">What ENC 3252 taught me</h2>
+      <div class="method">
+        <div><span class="unit mono">Place-based branding</span><b>Place</b><p>A sense of place comes from detail and repetition, not landmarks. Find the story in ordinary spaces and give the reader a route they can follow.</p></div>
+        <div><span class="unit mono">Native advertising</span><b>Publisher</b><p>Write in the voice of the publisher where the piece will live, not the platform that shares it, and always disclose the sponsor.</p></div>
+        <div><span class="unit mono">Content marketing</span><b>Story</b><p>Lead with a signature story and useful knowledge, so the audience gets something of value before the brand asks for anything.</p></div>
+        <div><span class="unit mono">KPIs</span><b>Proof</b><p>Define success and how to measure it before anything is published, then let the numbers guide the next piece.</p></div>
+      </div>
+      <p style="margin:24px 0 0;color:var(--ink-2);max-width:62ch">More work outside this class: <a href="creative-producing.html">creative producing case studies</a>, including Worth the Wait, a social series I pitched and shot at NBC, and <a href="camera-department.html">camera department credits</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" id="resume" aria-labelledby="resume-h">
+    <div class="wrap">
+      <h2 id="resume-h">Resume</h2>
+      <a class="resume-doc" href="files/Macey_Woodburn_Resume.pdf" target="_blank" rel="noopener" aria-label="Open Macey Woodburn's resume as a PDF"><img src="img/resume.jpg" alt="Macey Woodburn's one-page resume" loading="lazy" decoding="async" width="1360" height="1760"></a>
+      <div class="resume-actions"><a class="btn" href="files/Macey_Woodburn_Resume.pdf" target="_blank" rel="noopener">Open PDF</a></div>
+      <div class="res" hidden>
+        <div>
+          <div class="job"><b>NBCUniversal, LXTV and SkyCastle &middot; In-house production intern</b><span class="when">Jun&ndash;Aug 2026</span><span>Supported Peacock and broadcast projects across research, pre-production, field production, editorial and delivery in New York. Automated Clear The Shelters trackers and outreach; built editing workflows for syndicated television.</span></div>
+          <div class="job"><b>IRTS Foundation &middot; Summer fellow</b><span class="when">May&ndash;Aug 2026</span><span>Selected from 3,000 applicants for a fully funded 10-week fellowship on GenAI production, VFX, media economics and emerging platforms.</span></div>
+          <div class="job"><b>SpringHill Productions / Netflix, UNTOLD Season 3 &middot; Production assistant to camera PA</b><span class="when">Apr 2026</span><span>Coordinated gear, talent support and rental-house logistics, then moved up to an on-set camera PA role under cinematographer David Bolen.</span></div>
+          <div class="job"><b>Main Street Magic &middot; Camera PA and DIT support</b><span class="when">May 2025&ndash;present</span><span>Crewed Disneyland 70th, Walt Disney World summer spots and Disney Vacation Club productions: camera builds, media, gear and pre-production calls.</span></div>
+          <div class="job"><b>FloCam &middot; Camera technician intern</b><span class="when">May 2025&ndash;present</span><span>Prep and maintain RED, ARRI and Sony systems; turn DP references into lens and filter tests and camera builds.</span></div>
+          <div class="job"><b>Disney Advertising, Generation Stream / The Agency &middot; Line producer</b><span class="when">Present</span><span>Turn creative briefs and audience strategy into schedules, shoots, reviews and workflows from concept through delivery.</span></div>
+          <div class="job"><b>Founder and studio head &middot; Production studio</b><span class="when">Mar 2022&ndash;present</span><span>200+ paid projects managing clients, schedules, shoots and deliverables; LED-wall virtual production for Pink Ahead, a $100K breast cancer awareness campaign.</span></div>
+        </div>
+        <div class="side">
+          <h3>Education</h3>
+          <p>University of Florida, Innovation Academy and College of Journalism and Communications<br>B.S. Media Production, Management and Technology<br>Minor: Innovation (AI) &middot; May 2027</p>
+          <h3>Tools</h3>
+          <p>Adobe Creative Suite, DaVinci Resolve, Final Cut Pro, CapCut; ARRI, Sony, RED, Nikon and Canon cinema systems; Frame.io, Asana, Google Workspace, Slack</p>
+          <h3>Strategy skills from this class</h3>
+          <p>Pitch letters, audience segmentation, native advertising, signature stories, knowledge branding, content calendars, KPIs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="closing" aria-labelledby="closing-h">
+    <div class="wrap">
+      <h2 id="closing-h">What I gained this semester</h2>
+      <div class="essay">
+        <p>At the start of this class, I expected mostly case studies about what made campaigns succeed or fail. I was surprised by how much strategy we would build into a portfolio of our own, and by how much of that strategy I could apply to my personal brand.</p>
+        <p>The first assignment taught me to be more intentional with stylistic decisions. If a business&rsquo;s approach inspires me, I should work hard to recreate the feeling it gives its audience. I wanted to model Refinery29&rsquo;s website and fell short the first time, so this time I worked hard to build a website I was proud of and that might inspire others. The class taught me to think about the tone I write in and the goals of the organization I write for. It was a constructive environment for reflecting on our work, and I learned a lot from that first attempt.</p>
+        <p>The GatorWalk assignment let me immerse myself in the place I have been learning and living in for the last four years. Planning a walk for a student and articulating it the right way was a surprising challenge that took a second attempt.</p>
+        <p>The proposal project was my favorite and took me the longest. It meant building a strategy for a real Gainesville business, The Fat Tuscan, and it challenged me to think about audience, goals and KPIs. One challenge I did not anticipate was setting a goal when classes are already selling out. We rarely ask what an already successful business needs. I borrowed a definition from an innovation class I took: innovation is taking something old and adding a twist. Since the classes are packed, I proposed moving them to a larger space and letting Michelle teach outside The Fat Tuscan to much larger groups. Along the way, I learned how to research by reading articles and real customer experiences, then turning them into a content plan to take the business to the next level.</p>
+        <p>One habit I plan to continue is seeking out content from established publishers instead of relying on what Instagram and X feed me. I appreciated that the course required publisher sources, because social platforms are not publishers, even though they are the most digestible format for my generation. Studying how professional outlets build tone and aesthetic raised the standard I hold my own writing and production to. The native ad project also showed me that advertising is everywhere. When marketing fits in plain sight, the strategy is working, and consumers are more willing to engage with the content.</p>
+        <p>Research is the other skill I will carry forward. Analyzing customer reviews of The Fat Tuscan alongside industry articles taught me to ground strategic recommendations in evidence rather than assumption. Building a proposal from that research gave me a level of confidence on the topic that felt professional. That experience sparked an interest in agency work, where in-depth research on a business informs strategic creative decisions, campaign concepts and an understanding of what brands need.</p>
+        <p class="sign">Macey Woodburn &middot; November 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="behind" aria-labelledby="behind-h">
+    <div class="wrap">
+      <h2 id="behind-h">Behind the site</h2>
+      <p class="behind-intro">The assignment asked for this strategy page. The rest of the site applies the same lessons to my own brand.</p>
+      <div class="tabs">
+        <a href="index.html"><span class="for mono">For producers and clients</span><b>Footage</b><p>My reel and selected work.</p><span class="go">Open Footage &rarr;</span></a>
+        <a href="camera-department.html"><span class="for mono">For DPs and ACs hiring crew</span><b>Camera dept</b><p>Camera credits and the gear packages I&rsquo;ve built.</p><span class="go">Open Camera dept &rarr;</span></a>
+        <a href="creative-producing.html"><span class="for mono">For agencies and brands</span><b>Producing</b><p>Projects I&rsquo;ve produced, from idea to final result.</p><span class="go">Open Producing &rarr;</span></a>
+        <a href="filmovation.html"><span class="for mono">For studio clients</span><b>Studio</b><p>FILMOVATION Studios, my production company.</p><span class="go">Open Studio &rarr;</span></a>
+        <a class="wide" href="https://maceywoodburn.com" target="_blank" rel="noopener"><span class="for mono">For anyone looking me up</span><b>maceywoodburn.com</b><p>The site&rsquo;s code is stored on GitHub and deployed through Vercel, so every update I make goes live at maceywoodburn.com.</p><span class="go">Visit maceywoodburn.com &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="mono">&copy; 2026 Macey Woodburn &middot; maceywoodburn@gmail.com</span>
+    <nav aria-label="Site"><a class="mono" href="index.html">Footage</a><a class="mono" href="camera-department.html">Camera dept</a><a class="mono" href="creative-producing.html">Producing</a><a class="mono" href="filmovation.html">Studio</a></nav>
+  </div>
+</footer>
+<script>
+(function(){
+  var s=document.querySelector('.story'); if(!s) return;
+  var w=s.closest('.story-wrap'), prev=w.querySelector('.prev'), next=w.querySelector('.next'), count=w.querySelector('.count');
+  var slides=[].slice.call(s.children);
+  function step(){ var a=slides[0], b=slides[1]; return b ? b.offsetLeft-a.offsetLeft : s.clientWidth; }
+  function idx(){ return Math.round(s.scrollLeft/step()); }
+  function update(){ var i=idx(); var max=s.scrollWidth-s.clientWidth-2; count.textContent=Math.min(i+1,slides.length)+' / '+slides.length; prev.disabled=s.scrollLeft<=2; next.disabled=s.scrollLeft>=max; }
+  prev.addEventListener('click',function(){ s.scrollBy({left:-step(),behavior:'smooth'}); });
+  next.addEventListener('click',function(){ s.scrollBy({left:step(),behavior:'smooth'}); });
+  s.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();next.click();} if(e.key==='ArrowLeft'){e.preventDefault();prev.click();} });
+  s.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',update); update();
+})();
+</script>
+</body>
+</html>

@@ -218,6 +218,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
 .brand,.top nav a{white-space:nowrap}
 .top{background:color-mix(in srgb, var(--cyc) 84%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .top .wrap{padding-block:12px}
+@media (max-width:780px){ .top nav a[href="#reel"],.top nav a[href="#about"]{display:none} }
 @media (max-width:640px){ .brand{font-size:16px;white-space:nowrap} .top .wrap{flex-direction:column;align-items:flex-start;gap:8px} .top nav{gap:6px 16px;flex-wrap:wrap} .hud{top:calc(92px + env(safe-area-inset-top,0px))} .top nav a[href="#reel"],.top nav a[href="#about"],.top nav a[href="#work"]{display:none} }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .tile .plate{transition:none} }
 </style>
@@ -225,9 +226,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">MACEY WOODBURN</a>
-    <nav aria-label="Sections"><a href="creative-producing.html">Producing</a><a href="camera-department.html">Camera dept</a><a href="filmovation.html">Studio</a><a href="#reel">Credits</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="strategy.html">Strategy</a><a href="creative-producing.html">Producing</a><a href="camera-department.html">Camera dept</a><a href="filmovation.html">Studio</a><a href="#reel">Credits</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
+<script src="enc3252.js"></script>
 
 <main id="top">
   <section class="stage" id="stage" aria-label="Introduction">
