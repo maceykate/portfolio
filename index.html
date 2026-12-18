@@ -11,8 +11,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="poster.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>*{font-stretch:75%!important}.tc,#tc,.count,.when{font-variant-numeric:tabular-nums}</style>
 <style>
 /* Layout: a pinned "set" where the camera crosses a studio cyc wall, then a dark screening room, then a contact sheet of work */
@@ -238,8 +237,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
 .brand,.top nav a{white-space:nowrap}
 .top{background:color-mix(in srgb, var(--cyc) 84%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .top .wrap{padding-block:12px}
-@media (max-width:780px){ .top nav a[href="#reel"],.top nav a[href="#about"]{display:none} }
-@media (max-width:640px){ .brand{font-size:16px;white-space:nowrap} .top .wrap{flex-direction:column;align-items:flex-start;gap:8px} .top nav{gap:6px 16px;flex-wrap:wrap} .hud{top:calc(92px + env(safe-area-inset-top,0px))} .top nav a[href="#reel"],.top nav a[href="#about"],.top nav a[href="#work"]{display:none} }
+@media (max-width:860px){ .top nav a[href="#reel"],.top nav a[href="#work"]{display:none} }
+@media (min-width:641px) and (max-width:720px){ .top nav{gap:12px} .top nav a{letter-spacing:.06em} }
+@media (max-width:640px){ .brand{font-size:16px;white-space:nowrap} .top .wrap{flex-direction:column;align-items:flex-start;gap:8px} .top nav{gap:6px 16px;flex-wrap:wrap} .hud{top:calc(92px + env(safe-area-inset-top,0px))} .top nav a[href="#reel"],.top nav a[href="#work"]{display:none} }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .tile .plate{transition:none} }
 </style>
 
@@ -250,7 +250,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
   </div>
 </header>
 <script src="enc3252.js"></script>
-<script src="poster.js" defer></script>
 
 <main id="top">
   <section class="stage" id="stage" aria-label="Introduction">
@@ -415,18 +414,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
     </div>
   </section>
 
-  <section class="poster" aria-label="Producer, camera, edit">
-    <div class="wrap"><div class="col">
-      <p class="names">Netflix<i>&bull;</i>NBCUniversal<i>&bull;</i>Peacock<i>&bull;</i>Disney Parks</p>
-      <p class="big">Producer</p>
-      <p class="names">FILMOVATION Studios<i>&bull;</i>200 paid projects since 2022</p>
-      <p class="big">Camera</p>
-      <p class="names">The New York Times<i>&bull;</i>The Washington Post<i>&bull;</i>Teen Vogue<i>&bull;</i>CNN</p>
-      <p class="big">Editor</p>
-      <p class="names">University of Florida<i>&bull;</i>Class of 2027</p>
-    </div></div>
-  </section>
-
   <section class="now" id="now" aria-labelledby="now-h">
     <div class="wrap">
       <div class="now-head">
@@ -530,16 +517,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
     document.querySelector(".sheet-grid").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;var v=document.querySelector("#me video");if(!v)return;v.scrollIntoView({behavior:"smooth",block:"center"});v.preload="auto";var t=parseFloat(b.dataset.t);function go(){v.currentTime=t;v.play().catch(function(){})}if(v.readyState>=1)go();else{v.addEventListener("loadedmetadata",go,{once:true});v.load()}});
     </script>
   </section>
-
-  <div class="poster " aria-hidden="true">
-    <div class="wrap"><div class="col">
-      <p class="names">Freelance producing and camera work now<i>&bull;</i>Full-time roles from May 2027</p>
-      <p class="big">Gainesville</p>
-      <p class="names">maceywoodburn@gmail.com</p>
-      <p class="big">New York</p>
-      <p class="names">Instagram<i>&bull;</i>LinkedIn<i>&bull;</i>Adobe Portfolio</p>
-    </div></div>
-  </div>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
