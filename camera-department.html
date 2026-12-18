@@ -12,15 +12,17 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="poster.css">
+<style>*{font-stretch:75%!important}.tc,#tc,.count,.when{font-variant-numeric:tabular-nums}</style>
 <style>
 /* Layout: a camera-cart stage under work lights; each production rolls its own package across, labeled like AC camera tape. Single dark look by design. */
 :root{
   --bg:#0F0F0E; --bg-2:#181816; --ink:#EEECE5; --ink-2:#A29E94; --line:#2D2C29;
   --tungsten:#E08A3C; --tally:#FF4A3D; --tape:#E8E3D4; --tape-ink:#171614;
-  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut-l:max(16px, env(safe-area-inset-left, 0px));
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:dark;
@@ -142,6 +144,7 @@ section.band .wrap{padding-block:88px}
   </div>
 </header>
 <script src="enc3252.js"></script>
+<script src="poster.js" defer></script>
 
 <main id="top">
 
@@ -157,11 +160,23 @@ section.band .wrap{padding-block:88px}
       <div class="cap intro" data-seg="intro">
         <span class="kick mono">Macey Woodburn &middot; Camera department</span>
         <h1>Every set, its package</h1>
-        <p>Netflix, NBC, Peacock, Disney and national commercial work, with the camera, lens and support package from each production. Scroll to roll through them.</p>
+        <p>A resume can&rsquo;t show the gear, so here it is: every camera I&rsquo;ve assisted on set, across Netflix, NBC, Peacock, Disney and national commercial work, with the lens and support package from each production. Scroll to roll through all 13.</p>
         <a class="btn primary" data-enc3252 href="strategy.html" style="margin-top:20px;pointer-events:auto">ENC 3252 e-portfolio: Strategy &rarr;</a>
       </div>
       <!-- production cards are written from PRODUCTIONS below -->
     </div>
+  </section>
+
+  <section class="poster" aria-label="Every set, its package: 13 productions, 2025 to 2026">
+    <div class="wrap"><div class="col">
+      <p class="names">UNTOLD<i>&bull;</i>Disneyland 70th<i>&bull;</i>Walt Disney World<i>&bull;</i>Radiant<i>&bull;</i>Disney Vacation Club</p>
+      <p class="big">Every set</p>
+      <p class="names">Knicks in &rsquo;26<i>&bull;</i>Clear The Shelters<i>&bull;</i>Current with Christine Romans<i>&bull;</i>Open House</p>
+      <p class="big">its package</p>
+      <p class="names">First Look: Extra Mile Club<i>&bull;</i>All Things Go<i>&bull;</i>Sip Margs &times; Alix Earle<i>&bull;</i>Epic Universe</p>
+      <p class="big">2025&ndash;2026</p>
+      <p class="names">Netflix<i>&bull;</i>NBCUniversal<i>&bull;</i>Peacock<i>&bull;</i>Disney<i>&bull;</i>Universal</p>
+    </div></div>
   </section>
 
   <section class="band" id="credits" aria-labelledby="credits-h">
@@ -196,6 +211,18 @@ section.band .wrap{padding-block:88px}
     </div>
   </section>
 
+  <div class="poster " aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">ARRI Alexa Mini LF<i>&bull;</i>Alexa 35<i>&bull;</i>ARRICAM<i>&bull;</i>ARRIFLEX 235<i>&bull;</i>Sony VENICE<i>&bull;</i>FX6<i>&bull;</i>FX3</p>
+      <p class="big">Cameras</p>
+      <p class="names">Kowa Prominar<i>&bull;</i>Hawk V-Lite<i>&bull;</i>Ang&eacute;nieux Optimo<i>&bull;</i>Atlas Orion<i>&bull;</i>ARRI Master Primes<i>&bull;</i>Cooke S4/i</p>
+      <p class="big">Lenses</p>
+      <p class="names">Motocrane TITAN<i>&bull;</i>Steadicam<i>&bull;</i>Freefly MoVI XL<i>&bull;</i>DJI Inspire 3<i>&bull;</i>Ronin 4D</p>
+      <p class="big">Support</p>
+      <p class="names">Sound<i>&bull;</i>Aerial<i>&bull;</i>Underwater</p>
+    </div></div>
+  </div>
+
   <section class="band" id="kit-list" aria-labelledby="kit-h" style="border-top:1px solid var(--line)">
     <div class="wrap">
       <div class="sechead">
@@ -216,6 +243,7 @@ section.band .wrap{padding-block:88px}
           <li>Nikon ZR<small>DVC</small></li>
           <li>Promaster 35mm film<small>Sip Margs</small></li></ul></div>
         <div><h3>Lenses</h3><ul>
+          <li>Kowa Prominar 2&times; anamorphic<small>UNTOLD</small></li>
           <li>Hawk V-Lite Vintage &rsquo;74 1.3&times;<small>UNTOLD</small></li>
           <li>Ang&eacute;nieux Optimo 25&ndash;250 HR<small>UNTOLD</small></li>
           <li>Atlas Orion anamorphic<small>Disneyland 70th</small></li>
@@ -225,7 +253,7 @@ section.band .wrap{padding-block:88px}
           <li>ARRI Signature Primes<small>CTS</small></li>
           <li>Zeiss Supreme Primes<small>Knicks</small></li>
           <li>Cooke S4/i<small>DVC</small></li></ul></div>
-        <div><h3>Support, aerial &amp; water</h3><ul>
+        <div><h3>Support, sound, aerial &amp; water</h3><ul>
           <li>Motocrane TITAN<small>Disneyland 70th &middot; Epic</small></li>
           <li>Techno 30 crane<small>Walt Disney World</small></li>
           <li>Steadicam<small>Radiant</small></li>
@@ -236,10 +264,19 @@ section.band .wrap{padding-block:88px}
           <li>DJI Ronin 5<small>First Look</small></li>
           <li>Teleprompter<small>Current</small></li>
           <li>Mac edit station<small>Open House &middot; CTS</small></li>
+          <li>Sound Devices mixer<small>UNTOLD</small></li>
           <li>Underwater housing + tether<small>UNTOLD &middot; DVC</small></li></ul></div>
       </div>
     </div>
   </section>
+
+  <div class="poster slim" aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">Concerts<i>&bull;</i>Sports<i>&bull;</i>Nightlife</p>
+      <p class="big">Personal work</p>
+      <p class="names">Shot and cut myself</p>
+    </div></div>
+  </div>
 
   <section class="band next" id="contact" aria-labelledby="next-h">
     <div class="wrap">
@@ -261,9 +298,9 @@ section.band .wrap{padding-block:88px}
 (function(){
   // ---------- productions (order = scroll order) ----------
   var P=[
-    {key:'untold',tape:'Underwater · Mini LF · Alexa 35 · 25–250',title:'UNTOLD',net:'Netflix · SpringHill Productions · Season 3',
-     rows:[['Role','Production assistant, moved up to on-set camera PA'],['DP','David Bolen'],['When','April 2026']],
-     gear:['ARRI Alexa Mini LF','ARRI Alexa 35','Angénieux Optimo 25–250mm HR T3.5','Underwater housing','Underwater cable / tether','Hawk V-Lite Vintage ’74 1.3× anamorphic']},
+    {key:'untold',tape:'Mini LF · Alexa 35 · Kowa 2× · underwater',title:'UNTOLD',net:'Netflix · SpringHill Productions · Season 3',
+     rows:[['Role','Production assistant, moved up to on-set camera PA'],['DP','David Bolen'],['When','April 2026'],['Format','23.98 NDF · ProRes 4444 · LogC; anamorphic interviews, spherical vérité']],
+     gear:['ARRI Alexa Mini LF','ARRI Alexa 35','Kowa Prominar 2×','Angénieux Optimo 25–250 HR','Hawk V-Lite ’74 1.3×','Underwater housing + tether','Sound Devices mixer']},
     {key:'dl70',tape:'Commercial · Mini LF ×3 · Alexa 35',title:'Disneyland 70th',net:'Disney Parks · Main Street Magic · Commercial',
      rows:[['Role','Camera PA, DIT support'],['Where','Anaheim · July 2025']],
      gear:['ARRI Alexa Mini LF ×3','ARRI Alexa 35','Atlas Orion anamorphic','Angénieux EZ-3 68–250mm','Motocrane TITAN','DJI Ronin 4D']},

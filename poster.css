@@ -1,0 +1,14 @@
+/* Band-poster blocks: huge condensed lines stacked with small centered lines of names */
+.poster{background:#000;color:#fff;text-align:center;font-family:"Anton","Arial Narrow",Impact,sans-serif;text-transform:uppercase;font-weight:400}
+.poster *{font-stretch:normal!important}
+.poster .wrap{max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,104px) max(16px,env(safe-area-inset-right,0px)) clamp(48px,7vw,88px) max(16px,env(safe-area-inset-left,0px))}
+.poster .col{max-width:900px;margin:0 auto}
+.poster h1,.poster h2,.poster p{margin:0;font:inherit;letter-spacing:inherit}
+.poster .big{display:block;line-height:.86;white-space:nowrap;font-size:clamp(56px,15vw,200px)}
+.poster .names{display:block;margin:.5em auto .42em;max-width:32em;font-size:clamp(15px,2.2vw,28px);line-height:1.1;text-wrap:balance}
+.poster .names i{font-style:normal;padding:0 0 0 .3em}
+.poster .names a{color:inherit;text-decoration:none}
+.poster .names a:hover{text-decoration:underline}
+.poster.slim .wrap{padding-block:clamp(36px,5vw,64px)}
+.poster.slim .col{max-width:760px}
+.poster + .poster{border-top:1px solid #222}

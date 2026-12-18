@@ -12,17 +12,19 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600&family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="poster.css">
+<style>*{font-stretch:75%!important}.tc,#tc,.count,.when{font-variant-numeric:tabular-nums}</style>
 <style>
 /* Layout: the studio's own paper-and-halftone identity. The stipple ident opens the page, then thesis, three numbered bays, clients. Single dark "screening room" look by choice, to match the ident. */
 :root{
   --paper:#070708; --paper-2:#121213; --ink:#f2f2ef; --ink-2:#9a9a96; --line:#2a2a2b;
   --hud:#6e6e6c; --hud-strong:#c9c9c6; --accent:#E08A3C;
-  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif;
   --ident:"Anton","Impact","Arial Narrow Bold",sans-serif;
   --sub:"Montserrat","Helvetica Neue",Arial,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut-l:max(16px, env(safe-area-inset-left, 0px));
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:dark;
@@ -147,6 +149,7 @@ section.band .wrap{padding-block:72px}
   </div>
 </header>
 <script src="enc3252.js"></script>
+<script src="poster.js" defer></script>
 
 <main id="top">
   <section class="ident" id="ident" aria-labelledby="ident-h">
@@ -169,6 +172,18 @@ section.band .wrap{padding-block:72px}
         <div><b>3</b><span>National outlets have run our work</span></div>
       </div>
     </div>
+  </section>
+
+  <section class="poster" aria-label="FILMOVATION Studios, 2022 to 2026">
+    <div class="wrap"><div class="col">
+      <p class="names">Founded in Orlando<i>&bull;</i>200 paid projects</p>
+      <p class="big">FILMOVATION</p>
+      <p class="names">Morgan &amp; Morgan<i>&bull;</i>Orlando Magic<i>&bull;</i>Rolling Loud</p>
+      <p class="big">Studios</p>
+      <p class="names">818 Tequila &times; Kendall Jenner<i>&bull;</i>Sip Margs &times; Alix Earle<i>&bull;</i>Pink Ahead</p>
+      <p class="big">2022&ndash;2026</p>
+      <p class="names">The New York Times<i>&bull;</i>Teen Vogue<i>&bull;</i>The Washington Post</p>
+    </div></div>
   </section>
 
   <section class="band" aria-labelledby="bays-h">
@@ -200,6 +215,14 @@ section.band .wrap{padding-block:72px}
     </div>
   </section>
 
+  <div class="poster slim" aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">LED volume<i>&bull;</i>In-camera VFX<i>&bull;</i>Animation</p>
+      <p class="big">Pink Ahead</p>
+      <p class="names">$100K breast cancer awareness campaign<i>&bull;</i>Shot on an LED wall</p>
+    </div></div>
+  </div>
+
   <section class="band" aria-labelledby="clients-h">
     <div class="wrap">
       <div class="sechead"><h2 id="clients-h">Clients</h2><p>Brands, teams and artists FILMOVATION has produced for.</p></div>
@@ -217,6 +240,16 @@ section.band .wrap{padding-block:72px}
   <p id="ms-sdr" aria-hidden="true"><span>Stop.</span><span>Drop.</span><span>Roll.</span></p>
   <button id="ms-replay" type="button">Replay &#8634;</button>
 </section>
+
+  <div class="poster " aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">Virtual production<i>&bull;</i>AI-assisted development<i>&bull;</i>Cinema glass &amp; film</p>
+      <p class="big">Bring us</p>
+      <p class="names">Brands<i>&bull;</i>Teams<i>&bull;</i>Artists</p>
+      <p class="big">the idea</p>
+      <p class="names">maceywoodburn@gmail.com</p>
+    </div></div>
+  </div>
 
   <section class="band cta" aria-labelledby="cta-h">
     <div class="wrap">
@@ -607,7 +640,7 @@ section.band .wrap{padding-block:72px}
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen && !seen) { seen = true; t0 = performance.now(); wavesShown = false; firedSolid = false; for (const p of particles) Object.assign(p, refreshStart()); } }, { threshold: .3 }).observe(host);
 
   const fontsReady = Promise.race([
-    Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('500 20px Montserrat'), document.fonts.load('500 10px "IBM Plex Mono"')]),
+    Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('500 20px Montserrat'), document.fonts.load('500 10px Figtree')]),
     new Promise(r => setTimeout(r, 2500)),
   ]);
   fontsReady.then(() => { resize(); t0 = performance.now(); requestAnimationFrame(frame); });
@@ -1214,7 +1247,7 @@ section.band .wrap{padding-block:72px}
   let grainPattern = null;
 
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); grainPattern = ctx.createPattern(grain, 'repeat'); }, 120); });
-  Promise.race([Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('500 11px "IBM Plex Mono"')]), new Promise(r => setTimeout(r, 2500))])
+  Promise.race([Promise.all([document.fonts.load('400 100px Anton'), document.fonts.load('500 11px Figtree')]), new Promise(r => setTimeout(r, 2500))])
     .then(() => { layout(); grainPattern = ctx.createPattern(grain, 'repeat'); let started = false; const go = () => { if (started) return; started = true; restart(); last = performance.now(); requestAnimationFrame(frame); }; if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .35 }); io.observe(hero); } else go(); });
 })();
 </script>

@@ -6,19 +6,21 @@
 <title>Macey Woodburn Strategy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="poster.css">
+<style>*{font-stretch:75%!important}.tc,#tc,.count,.when{font-variant-numeric:tabular-nums}</style>
 <style>
 /* VOICE: a producer's planning binder, calm and direct.
    IDEA: the pitch packet that comes before the shoot: each project gets a slate, then Context, Description, Strategy, What it shows.
    PICTURE: original GatorWalk photos in a swipeable vertical story; typed "call sheet" cards stand in for the written projects.
-   COLOUR and TYPE: the Producing page's cyc grey, ink and tungsten, camera tape labels; Big Shoulders, Plex Sans, Plex Mono.
+   COLOUR and TYPE: the Producing page's cyc grey, ink and tungsten, camera tape labels; Bricolage Grotesque (condensed) and Figtree.
    LAYOUT: hero and bio, one case per project, method strip, resume, closing essay. */
 :root{
   --cyc:#E6E4DE; --cyc-2:#D9D6CE; --ink:#151513; --ink-2:#57544D; --line:#C4C0B6;
   --tungsten:#A85A17; --tape:#E8E3D4; --tape-ink:#171614; --card:#F3F1EC;
-  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut-l:max(16px, env(safe-area-inset-left, 0px));
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:light;
@@ -201,6 +203,7 @@ figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72)
   </div>
 </header>
 <script src="enc3252.js"></script>
+<script src="poster.js" defer></script>
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
@@ -331,6 +334,16 @@ figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72)
     </div>
   </article>
 
+  <section class="poster" aria-label="Strategy, ENC 3252, Fall 2026">
+    <div class="wrap"><div class="col">
+      <p class="names">Place-based branding<i>&bull;</i>Native advertising<i>&bull;</i>Content marketing</p>
+      <p class="big">Strategy</p>
+      <p class="names">Home Between Classes<i>&bull;</i>One Pair, Five Plans<i>&bull;</i>The Fat Tuscan</p>
+      <p class="big">ENC 3252</p>
+      <p class="names">Strategic communication<i>&bull;</i>Fall 2026</p>
+    </div></div>
+  </section>
+
   <section class="band" id="method" aria-labelledby="method-h">
     <div class="wrap">
       <h2 id="method-h">What ENC 3252 taught me</h2>
@@ -343,6 +356,14 @@ figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72)
       <p style="margin:24px 0 0;color:var(--ink-2);max-width:62ch">More work outside this class: <a href="creative-producing.html">creative producing case studies</a>, including Worth the Wait, a social series I pitched and shot at NBC, and <a href="camera-department.html">camera department credits</a>.</p>
     </div>
   </section>
+
+  <div class="poster " aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">NBCUniversal<i>&bull;</i>IRTS Foundation<i>&bull;</i>Netflix UNTOLD<i>&bull;</i>Main Street Magic<i>&bull;</i>FloCam</p>
+      <p class="big">Resume</p>
+      <p class="names">University of Florida<i>&bull;</i>May 2027</p>
+    </div></div>
+  </div>
 
   <section class="band" id="resume" aria-labelledby="resume-h">
     <div class="wrap">
@@ -371,6 +392,16 @@ figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72)
     </div>
   </section>
 
+  <div class="poster " aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">GatorWalk<i>&bull;</i>Native ad<i>&bull;</i>The Fat Tuscan</p>
+      <p class="big">What I</p>
+      <p class="names">Place<i>&bull;</i>Publisher<i>&bull;</i>Story<i>&bull;</i>Proof</p>
+      <p class="big">gained</p>
+      <p class="names">ENC 3252<i>&bull;</i>Fall 2026</p>
+    </div></div>
+  </div>
+
   <section class="band" id="closing" aria-labelledby="closing-h">
     <div class="wrap">
       <h2 id="closing-h">What I gained this semester</h2>
@@ -385,6 +416,14 @@ figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,15,14,.72)
       </div>
     </div>
   </section>
+
+  <div class="poster slim" aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">Footage<i>&bull;</i>Camera dept<i>&bull;</i>Producing<i>&bull;</i>Studio</p>
+      <p class="big">Behind the site</p>
+      <p class="names">Stored on GitHub<i>&bull;</i>Deployed through Vercel</p>
+    </div></div>
+  </div>
 
   <section class="band" id="behind" aria-labelledby="behind-h">
     <div class="wrap">

@@ -11,16 +11,18 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="poster.css">
+<style>*{font-stretch:75%!important}.tc,#tc,.count,.when{font-variant-numeric:tabular-nums}</style>
 <style>
 /* Layout: a pinned "set" where the camera crosses a studio cyc wall, then a dark screening room, then a contact sheet of work */
 :root{
   --cyc:#E6E4DE; --cyc-2:#D9D6CE; --ink:#151513; --ink-2:#57544D; --line:#C4C0B6;
   --tungsten:#A85A17; --tally:#D2342A;
   --room:#0E0E0D; --room-ink:#ECEAE3; --room-2:#9C988E; --room-line:#2C2B28;
-  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut-l:max(16px, env(safe-area-inset-left, 0px));
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
 }
@@ -174,7 +176,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
 .now-steps li span{color:var(--tungsten);padding-top:3px}
 @media (max-width:820px){.now .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
 /* about */
+.me .wrap{padding-block:88px}
+.me .sechead p{color:var(--room-2)}
+.me-film{margin:0;border:1px solid var(--room-line);background:#000}
+.me-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .about{border-top:1px solid var(--line)}
+.sheet{background:#000;color:#ECEAE3;padding:26px 0 30px}
+.about .wrap.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px;padding-block:0}
+.sheet .eyebrow{margin:0;color:#E08A3C}
+.sheet-hint{color:#9C988E}
+.sheet-scroll{overflow-x:auto;padding:0 var(--gut-r) 12px var(--gut-l);scrollbar-color:#57544D transparent;scroll-padding-left:var(--gut-l)}
+.sheet-scroll:focus-visible{outline:2px solid #E08A3C;outline-offset:-2px}
+.sheet-grid{--cols:13;list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(var(--cols),clamp(150px,17vw,230px));gap:10px 8px;width:max-content}
+.sheet-grid li{margin:0}
+.sheet-grid button{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;color:inherit}
+.sheet-grid img{display:block;width:100%;height:auto;aspect-ratio:480/269;transition:filter .2s}
+.sheet-grid span{position:absolute;left:6px;top:4px;font:600 13px/1 var(--mono);color:#FFE14D;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
+.sheet-grid button:hover img{filter:brightness(1.15)}
+.sheet-grid button:focus-visible{outline:2px solid #FFE14D;outline-offset:2px}
+@media (max-width:640px){.sheet-grid{--cols:19}}
 .about .wrap{padding-block:88px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
 .about figure{margin:0}
 .about img{display:block;width:auto;max-width:100%;height:auto;max-height:78vh;margin:0 auto}
@@ -230,6 +250,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
   </div>
 </header>
 <script src="enc3252.js"></script>
+<script src="poster.js" defer></script>
 
 <main id="top">
   <section class="stage" id="stage" aria-label="Introduction">
@@ -394,6 +415,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
     </div>
   </section>
 
+  <section class="poster" aria-label="Producer, camera, edit">
+    <div class="wrap"><div class="col">
+      <p class="names">Netflix<i>&bull;</i>NBCUniversal<i>&bull;</i>Peacock<i>&bull;</i>Disney Parks</p>
+      <p class="big">Producer</p>
+      <p class="names">FILMOVATION Studios<i>&bull;</i>200 paid projects since 2022</p>
+      <p class="big">Camera</p>
+      <p class="names">The New York Times<i>&bull;</i>The Washington Post<i>&bull;</i>Teen Vogue<i>&bull;</i>CNN</p>
+      <p class="big">Editor</p>
+      <p class="names">University of Florida<i>&bull;</i>Class of 2027</p>
+    </div></div>
+  </section>
+
   <section class="now" id="now" aria-labelledby="now-h">
     <div class="wrap">
       <div class="now-head">
@@ -410,6 +443,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
         <li><span class="mono">05</span>Segment the workforce and set priorities</li>
         <li><span class="mono">06</span>Recommend a pilot-ready intervention</li>
       </ol>
+    </div>
+  </section>
+
+  <section class="me room" id="me" aria-labelledby="me-h">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="me-h">Get to know my pair of eyes</h2>
+        <p>The people, places and scenes 2026 brought me. Press play for sound.</p>
+      </div>
+      <figure class="me-film">
+        <video controls playsinline preload="none" poster="media/reel-poster.jpg" width="1920" height="1080" aria-label="Macey Woodburn 2026 reel: people, places and scenes, 19 seconds">
+          <source src="media/reel.mp4" type="video/mp4">
+        </video>
+      </figure>
     </div>
   </section>
 
@@ -435,7 +482,64 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--tungsten);outline-o
         </dl>
       </div>
     </div>
+    <div class="sheet">
+      <div class="wrap sheet-head"><span class="eyebrow mono" id="sheet-h">Contact sheet &middot; 2026, frame by frame</span><span class="mono sheet-hint" aria-hidden="true">Scroll &rarr;</span></div>
+      <div class="sheet-scroll" tabindex="0" role="region" aria-labelledby="sheet-h">
+        <ol class="sheet-grid">
+          <li><button type="button" data-t="0.1" aria-label="Play the reel from 0.1 seconds"><img src="media/sheet/01.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">0.1</span></button></li>
+          <li><button type="button" data-t="0.6" aria-label="Play the reel from 0.6 seconds"><img src="media/sheet/02.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">0.6</span></button></li>
+          <li><button type="button" data-t="1.1" aria-label="Play the reel from 1.1 seconds"><img src="media/sheet/03.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">1.1</span></button></li>
+          <li><button type="button" data-t="1.6" aria-label="Play the reel from 1.6 seconds"><img src="media/sheet/04.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">1.6</span></button></li>
+          <li><button type="button" data-t="2.1" aria-label="Play the reel from 2.1 seconds"><img src="media/sheet/05.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">2.1</span></button></li>
+          <li><button type="button" data-t="2.6" aria-label="Play the reel from 2.6 seconds"><img src="media/sheet/06.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">2.6</span></button></li>
+          <li><button type="button" data-t="3.1" aria-label="Play the reel from 3.1 seconds"><img src="media/sheet/07.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">3.1</span></button></li>
+          <li><button type="button" data-t="3.6" aria-label="Play the reel from 3.6 seconds"><img src="media/sheet/08.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">3.6</span></button></li>
+          <li><button type="button" data-t="4.1" aria-label="Play the reel from 4.1 seconds"><img src="media/sheet/09.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">4.1</span></button></li>
+          <li><button type="button" data-t="4.6" aria-label="Play the reel from 4.6 seconds"><img src="media/sheet/10.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">4.6</span></button></li>
+          <li><button type="button" data-t="5.1" aria-label="Play the reel from 5.1 seconds"><img src="media/sheet/11.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">5.1</span></button></li>
+          <li><button type="button" data-t="5.6" aria-label="Play the reel from 5.6 seconds"><img src="media/sheet/12.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">5.6</span></button></li>
+          <li><button type="button" data-t="6.1" aria-label="Play the reel from 6.1 seconds"><img src="media/sheet/13.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">6.1</span></button></li>
+          <li><button type="button" data-t="6.6" aria-label="Play the reel from 6.6 seconds"><img src="media/sheet/14.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">6.6</span></button></li>
+          <li><button type="button" data-t="7.1" aria-label="Play the reel from 7.1 seconds"><img src="media/sheet/15.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">7.1</span></button></li>
+          <li><button type="button" data-t="7.6" aria-label="Play the reel from 7.6 seconds"><img src="media/sheet/16.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">7.6</span></button></li>
+          <li><button type="button" data-t="8.1" aria-label="Play the reel from 8.1 seconds"><img src="media/sheet/17.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">8.1</span></button></li>
+          <li><button type="button" data-t="8.6" aria-label="Play the reel from 8.6 seconds"><img src="media/sheet/18.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">8.6</span></button></li>
+          <li><button type="button" data-t="9.1" aria-label="Play the reel from 9.1 seconds"><img src="media/sheet/19.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">9.1</span></button></li>
+          <li><button type="button" data-t="9.6" aria-label="Play the reel from 9.6 seconds"><img src="media/sheet/20.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">9.6</span></button></li>
+          <li><button type="button" data-t="10.1" aria-label="Play the reel from 10.1 seconds"><img src="media/sheet/21.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">10.1</span></button></li>
+          <li><button type="button" data-t="10.6" aria-label="Play the reel from 10.6 seconds"><img src="media/sheet/22.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">10.6</span></button></li>
+          <li><button type="button" data-t="11.1" aria-label="Play the reel from 11.1 seconds"><img src="media/sheet/23.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">11.1</span></button></li>
+          <li><button type="button" data-t="11.6" aria-label="Play the reel from 11.6 seconds"><img src="media/sheet/24.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">11.6</span></button></li>
+          <li><button type="button" data-t="12.1" aria-label="Play the reel from 12.1 seconds"><img src="media/sheet/25.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">12.1</span></button></li>
+          <li><button type="button" data-t="12.6" aria-label="Play the reel from 12.6 seconds"><img src="media/sheet/26.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">12.6</span></button></li>
+          <li><button type="button" data-t="13.1" aria-label="Play the reel from 13.1 seconds"><img src="media/sheet/27.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">13.1</span></button></li>
+          <li><button type="button" data-t="13.6" aria-label="Play the reel from 13.6 seconds"><img src="media/sheet/28.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">13.6</span></button></li>
+          <li><button type="button" data-t="14.1" aria-label="Play the reel from 14.1 seconds"><img src="media/sheet/29.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">14.1</span></button></li>
+          <li><button type="button" data-t="14.6" aria-label="Play the reel from 14.6 seconds"><img src="media/sheet/30.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">14.6</span></button></li>
+          <li><button type="button" data-t="15.1" aria-label="Play the reel from 15.1 seconds"><img src="media/sheet/31.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">15.1</span></button></li>
+          <li><button type="button" data-t="15.6" aria-label="Play the reel from 15.6 seconds"><img src="media/sheet/32.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">15.6</span></button></li>
+          <li><button type="button" data-t="16.1" aria-label="Play the reel from 16.1 seconds"><img src="media/sheet/33.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">16.1</span></button></li>
+          <li><button type="button" data-t="16.6" aria-label="Play the reel from 16.6 seconds"><img src="media/sheet/34.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">16.6</span></button></li>
+          <li><button type="button" data-t="17.1" aria-label="Play the reel from 17.1 seconds"><img src="media/sheet/35.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">17.1</span></button></li>
+          <li><button type="button" data-t="17.6" aria-label="Play the reel from 17.6 seconds"><img src="media/sheet/36.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">17.6</span></button></li>
+          <li><button type="button" data-t="18.1" aria-label="Play the reel from 18.1 seconds"><img src="media/sheet/37.jpg" alt="" loading="lazy" decoding="async" width="480" height="269"><span aria-hidden="true">18.1</span></button></li>
+        </ol>
+      </div>
+    </div>
+    <script>
+    document.querySelector(".sheet-grid").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;var v=document.querySelector("#me video");if(!v)return;v.scrollIntoView({behavior:"smooth",block:"center"});v.preload="auto";var t=parseFloat(b.dataset.t);function go(){v.currentTime=t;v.play().catch(function(){})}if(v.readyState>=1)go();else{v.addEventListener("loadedmetadata",go,{once:true});v.load()}});
+    </script>
   </section>
+
+  <div class="poster " aria-hidden="true">
+    <div class="wrap"><div class="col">
+      <p class="names">Freelance producing and camera work now<i>&bull;</i>Full-time roles from May 2027</p>
+      <p class="big">Gainesville</p>
+      <p class="names">maceywoodburn@gmail.com</p>
+      <p class="big">New York</p>
+      <p class="names">Instagram<i>&bull;</i>LinkedIn<i>&bull;</i>Adobe Portfolio</p>
+    </div></div>
+  </div>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
